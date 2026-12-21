@@ -78,10 +78,9 @@ h1, h2, h3 { font-family: var(--display); }
   opacity: 0; transition: opacity .5s ease;
 }
 .hero.is-hover .hero__glow, .hero.is-hover .hero__spot { opacity: 1; }
-@media (hover: none) {
-  .hero__grid { animation: grid-drift 70s linear infinite; }
-}
-/* Drifts down exactly one tile (10 rows x 22px) so the loop is seamless. */
+/* Digits fall slowly. Both layers share the animation so the pink glow stays on the same digits.
+   Each loop moves exactly one tile (10 rows x 22px), so it repeats seamlessly. */
+.hero__grid, .hero__glow { animation: grid-drift 22s linear infinite; }
 @keyframes grid-drift { to { background-position: 0 220px; } }
 
 /* Entrance */
@@ -213,7 +212,7 @@ a.job__company:hover { text-decoration: underline; text-underline-offset: 3px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card, .btn { transition: none; }
   .hero__avatar { rotate: none; }
-  .hero__avatar, .hero .wrap > div:first-child > *, .hero__grid { animation: none !important; }
+  .hero__avatar, .hero .wrap > div:first-child > *, .hero__grid, .hero__glow { animation: none !important; }
   .hero__grid, .hero__glow { transform: none; }
 }
 
