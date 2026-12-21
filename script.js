@@ -183,20 +183,34 @@
       { rootMargin: "0px 0px -8% 0px" }
     );
     document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
-
-    const links = [...document.querySelectorAll("#nav-links a")];
-    const spy = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting)
-            links.forEach((a) => a.classList.toggle("is-active", a.dataset.target === e.target.id));
-        }),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    sections.forEach((s) => spy.observe(s));
   } else {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
+
+  // ── Scroll-spy: the active section is the last one whose top has passed
+  // the middle of the screen, or the last section once the page is scrolled
+  // to the bottom (short final sections never reach the middle otherwise).
+  const links = [...document.querySelectorAll("#nav-links a")];
+  let spyQueued = false;
+  const spy = () => {
+    spyQueued = false;
+    const line = window.innerHeight * 0.45;
+    let current = null;
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom && sections.length) current = sections[sections.length - 1].id;
+    links.forEach((a) => a.classList.toggle("is-active", a.dataset.target === current));
+  };
+  const queueSpy = () => {
+    if (!spyQueued) {
+      spyQueued = true;
+      requestAnimationFrame(spy);
+    }
+  };
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", queueSpy);
+  spy();
 
   // Before printing, show everything that hasn't scrolled into view yet.
   window.addEventListener("beforeprint", () =>
