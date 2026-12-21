@@ -203,10 +203,29 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"))
   );
 
-  // ── Hero: dot grid parallax + cursor spotlight ──
+  // ── Hero: binary grid parallax + cursor spotlight ──
   const hero = $("top");
   const fx = $("hero-fx");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Background tile of random 1s and 0s, one digit per 22px cell (16 x 10 cells).
+  // The base and glow layers share the same digits so the glow lines up exactly.
+  if (fx) {
+    const COLS = 16, ROWS = 10, CELL = 22;
+    let digits = "";
+    for (let y = 0; y < ROWS; y++)
+      for (let x = 0; x < COLS; x++)
+        digits += `<text x="${x * CELL + CELL / 2}" y="${y * CELL + CELL / 2}">${Math.random() < 0.5 ? 0 : 1}</text>`;
+    const tile = (fill, alpha) =>
+      `url("data:image/svg+xml,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${COLS * CELL}" height="${ROWS * CELL}">` +
+        `<g fill="${fill}" fill-opacity="${alpha}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" ` +
+        `text-anchor="middle" dominant-baseline="central">${digits}</g></svg>`
+      )}")`;
+    fx.style.setProperty("--tile", `${COLS * CELL}px ${ROWS * CELL}px`);
+    fx.style.setProperty("--bits", tile("#ffffff", 0.13));
+    fx.style.setProperty("--bits-glow", tile("#ffc4dc", 0.9));
+  }
   if (hero && fx && matchMedia("(hover: hover)").matches) {
     const target = { px: 0, py: 0 };
     const cur = { px: 0, py: 0 };
@@ -227,7 +246,7 @@
       hero.classList.add("is-hover");
       if (calm.matches) return;
       const h = hero.getBoundingClientRect();
-      // Grid drifts opposite the cursor, up to 18px, for a sense of depth.
+      // Digits drift opposite the cursor, up to 18px, for a sense of depth.
       target.px = -((e.clientX - h.left) / h.width - 0.5) * 36;
       target.py = -((e.clientY - h.top) / h.height - 0.5) * 36;
       kick();

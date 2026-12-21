@@ -59,16 +59,17 @@ h1, h2, h3 { font-family: var(--display); }
 
 /* ── Hero band ──────────────────────────────────────────────── */
 .hero { background: var(--band); color: var(--band-ink); position: relative; overflow: hidden; }
-/* Interactive dot grid: script.js sets --px/--py (parallax offset) and --mx/--my (cursor). */
+/* Interactive binary grid: script.js sets --bits/--bits-glow (a random tile of 1s and 0s),
+   --px/--py (parallax offset) and --mx/--my (cursor). Without the script it falls back to dots. */
 .hero__fx { position: absolute; inset: -40px; pointer-events: none; --mx: -999px; --my: -999px; --px: 0px; --py: 0px; }
 .hero__grid, .hero__glow, .hero__spot { position: absolute; inset: 0; }
-.hero__grid, .hero__glow { background-size: 22px 22px; transform: translate3d(var(--px), var(--py), 0); will-change: transform; }
+.hero__grid, .hero__glow { background-size: var(--tile, 22px 22px); transform: translate3d(var(--px), var(--py), 0); will-change: transform; }
 .hero__grid {
-  background-image: radial-gradient(rgb(255 255 255 / .11) 1px, transparent 1.3px);
+  background-image: var(--bits, radial-gradient(rgb(255 255 255 / .11) 1px, transparent 1.3px));
   mask-image: linear-gradient(to bottom left, #000 15%, rgb(0 0 0 / .25) 75%);
 }
 .hero__glow {
-  background-image: radial-gradient(rgb(255 196 220 / .85) 1.3px, transparent 1.7px);
+  background-image: var(--bits-glow, radial-gradient(rgb(255 196 220 / .85) 1.3px, transparent 1.7px));
   mask-image: radial-gradient(200px circle at calc(var(--mx) - var(--px)) calc(var(--my) - var(--py)), #000, transparent 70%);
   opacity: 0; transition: opacity .5s ease;
 }
@@ -78,9 +79,10 @@ h1, h2, h3 { font-family: var(--display); }
 }
 .hero.is-hover .hero__glow, .hero.is-hover .hero__spot { opacity: 1; }
 @media (hover: none) {
-  .hero__grid { animation: grid-drift 14s linear infinite; }
+  .hero__grid { animation: grid-drift 70s linear infinite; }
 }
-@keyframes grid-drift { to { background-position: 22px 44px; } }
+/* Drifts down exactly one tile (10 rows x 22px) so the loop is seamless. */
+@keyframes grid-drift { to { background-position: 0 220px; } }
 
 /* Entrance */
 .hero .wrap > div:first-child > * { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
