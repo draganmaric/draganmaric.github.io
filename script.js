@@ -190,17 +190,26 @@
   // ── Scroll-spy: the active section is the last one whose top has passed
   // the middle of the screen, or the last section once the page is scrolled
   // to the bottom (short final sections never reach the middle otherwise).
+  // Clicking a nav link pins it as active until the user scrolls by hand, since
+  // the last few sections may all fit on the final screen.
   const links = [...document.querySelectorAll("#nav-links a")];
   let spyQueued = false;
+  let pinned = null;
+  const setActive = (id) => links.forEach((a) => a.classList.toggle("is-active", a.dataset.target === id));
+  links.forEach((a) => a.addEventListener("click", () => setActive((pinned = a.dataset.target))));
+  ["wheel", "touchstart", "keydown"].forEach((ev) =>
+    window.addEventListener(ev, () => { if (pinned) { pinned = null; queueSpy(); } }, { passive: true })
+  );
   const spy = () => {
     spyQueued = false;
+    if (pinned) return setActive(pinned);
     const line = window.innerHeight * 0.45;
     let current = null;
     for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
     const atBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom && sections.length) current = sections[sections.length - 1].id;
-    links.forEach((a) => a.classList.toggle("is-active", a.dataset.target === current));
+    setActive(current);
   };
   const queueSpy = () => {
     if (!spyQueued) {
