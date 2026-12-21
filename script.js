@@ -224,7 +224,7 @@
       )}")`;
     fx.style.setProperty("--tile", `${COLS * CELL}px ${ROWS * CELL}px`);
     fx.style.setProperty("--bits", tile("#ffffff", 0.13));
-    fx.style.setProperty("--bits-glow", tile("#ffc4dc", 0.9));
+    fx.style.setProperty("--bits-glow", tile("#ffc4dc", 0.5));
   }
   if (hero && fx && matchMedia("(hover: hover)").matches) {
     const target = { px: 0, py: 0 };

@@ -70,7 +70,7 @@ h1, h2, h3 { font-family: var(--display); }
 }
 .hero__glow {
   background-image: var(--bits-glow, radial-gradient(rgb(255 196 220 / .85) 1.3px, transparent 1.7px));
-  mask-image: radial-gradient(200px circle at calc(var(--mx) - var(--px)) calc(var(--my) - var(--py)), #000, transparent 70%);
+  mask-image: radial-gradient(150px circle at calc(var(--mx) - var(--px)) calc(var(--my) - var(--py)), #000, transparent 70%);
   opacity: 0; transition: opacity .5s ease;
 }
 .hero__spot {
