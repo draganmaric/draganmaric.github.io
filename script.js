@@ -167,7 +167,15 @@
 
   // ── Behaviour ──
   const nav = $("nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
+  // Show the name in the bar only once the big hero name has scrolled under it.
+  const heroName = $("hero-name");
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 8);
+    nav.classList.toggle(
+      "show-brand",
+      !heroName || heroName.getBoundingClientRect().bottom <= nav.offsetHeight
+    );
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

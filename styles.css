@@ -45,6 +45,8 @@ h1, h2, h3 { font-family: var(--display); }
 .nav.is-scrolled { box-shadow: 0 1px 0 rgb(255 255 255 / .08), 0 10px 30px -18px rgb(0 0 0 / .6); }
 .nav .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
 .nav__brand { font: 700 18px/1 var(--display); letter-spacing: -0.01em; }
+.nav__brand { opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+.nav.show-brand .nav__brand { opacity: 1; transform: none; visibility: visible; transition: opacity .25s ease, transform .25s ease, visibility 0s; }
 .nav__links { display: flex; gap: 2px; margin-left: auto; }
 .nav__links a { font-size: 14.5px; color: var(--band-muted); padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s; }
 .nav__links a:hover { color: #fff; }
@@ -210,7 +212,8 @@ a.job__company:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .card, .btn { transition: none; }
+  .card, .btn, .nav__brand, .nav.show-brand .nav__brand { transition: none; }
+  .nav__brand { transform: none; }
   .hero__avatar { rotate: none; }
   .hero__avatar, .hero .wrap > div:first-child > *, .hero__grid, .hero__glow { animation: none !important; }
   .hero__grid, .hero__glow { transform: none; }
