@@ -18,7 +18,9 @@ const RESUME = {
   resumePdf: "assets/Dragan_Maric_Resume.pdf",
 
   // Add e.g. { label: "LinkedIn", url: "https://www.linkedin.com/in/..." }
-  links: [],
+  links: [
+    { label: "GitHub", url: "https://github.com/draganmaric" },
+  ],
 
   about: [
     "I've spent nearly a decade writing software for embedded systems, mostly C applications on embedded Linux platforms that handle railway network communications.",
