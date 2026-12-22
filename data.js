@@ -69,6 +69,14 @@ const RESUME = {
   // Highlights from your work, drawn from your resume. Add url / repo links if you have any to share.
   projects: [
     {
+      name: "snap7-sim: Siemens S7 PLC simulator",
+      description:
+        "A configurable Siemens S7 PLC server built on Snap7. It serves data blocks defined in JSON, which S7 clients, HMIs and SCADA tools read and write over ISO-on-TCP, so they can be developed without real PLC hardware.",
+      tech: ["C++", "CMake", "Snap7", "S7 / ISO-on-TCP", "JSON"],
+      url: "",
+      repo: "https://github.com/draganmaric/snap-se7en-srv",
+    },
+    {
       name: "Railway Event Recorder software",
       description:
         "C applications on embedded Linux single-board computers that record train events. Led three concurrent Event Recorder projects.",
