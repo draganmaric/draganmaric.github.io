@@ -1,0 +1,9 @@
+{
+  "name": "run-digital-resume-driver",
+  "private": true,
+  "type": "module",
+  "description": "Headless Chromium driver for the digital-resume site (agent tooling, not deployed).",
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
